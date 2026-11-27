@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Pipeline CI lokal: lint -> test -> build -> smoke
 # stage_* dipanggil tidak langsung lewat "stage_${nama}"
-# shellcheck disable=SC2329
+# shellcheck disable=SC2317,SC2329
 set -euo pipefail
 cd "$(dirname "$0")"
 
