@@ -5,3 +5,5 @@ __pycache__/
 *.log
 app.log
 ringkasan-log.txt
+__pycache__/
+.pytest_cache/

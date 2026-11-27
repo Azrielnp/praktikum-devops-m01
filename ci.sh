@@ -17,10 +17,14 @@ declare -A DURASI
 stage_lint() {
   local files
   mapfile -t files < <(find . -name '*.sh' -not -path './.venv/*' -not -path './.git/*')
+  if [ -d hooks ]; then files+=(hooks/*); fi
   shellcheck "${files[@]}" || return 1
+  python3 -m py_compile src/app.py || return 1
 }
 
 stage_test() {
+  [ -d .venv ] || python3 -m venv .venv || return 1
+  .venv/bin/pip install -q -r requirements.txt -r requirements-dev.txt || return 1
   .venv/bin/python -m pytest -q tests || return 1
 }
 
